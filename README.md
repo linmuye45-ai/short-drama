@@ -37,6 +37,25 @@
 
 ---
 
+## Web MVP Demo（HookDrama Studio）
+
+本仓库新增了一个可直接运行的网站原型，用于演示“短剧增长操作系统”的产品化方向：
+
+- `index.html`：战略概览 + B端创作台 + C端互动剧场 + 数据驾驶舱
+- `styles.css`：页面样式
+- `app.js`：交互逻辑（爆点预测、A/B实验、情绪反馈、指标联动）
+
+### 本地运行
+
+```bash
+cd /home/user/webapp
+python3 -m http.server 8000
+```
+
+浏览器访问：`http://localhost:8000`
+
+---
+
 ## 安装方式
 
 ### 全局安装（推荐）
