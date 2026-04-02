@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HookDrama Studio - 短剧增长操作系统</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="badge">HookDrama Studio · B2B2C</div>
+      <h1>短剧增长操作系统（创作引擎 + 互动剧场 + 数据飞轮）</h1>
+      <p>
+        借鉴 short-drama 仓库的方法论内核，产品化为可执行网站原型：
+        帮 B 端稳定制造爽点，帮 C 端深度参与剧情，并把行为数据回流到下一轮创作。
+      </p>
+      <div class="hero-actions">
+        <button data-tab-target="studio" class="btn primary">进入创作台</button>
+        <button data-tab-target="consumer" class="btn">进入互动剧场</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="overview">战略概览</button>
+      <button class="tab" data-tab="studio">B端创作台</button>
+      <button class="tab" data-tab="consumer">C端互动剧场</button>
+      <button class="tab" data-tab="dashboard">桥段级数据驾驶舱</button>
+    </nav>
+
+    <main>
+      <section id="overview" class="panel active">
+        <h2>为什么不是“AI 写剧工具”，而是增长平台</h2>
+        <div class="grid three">
+          <article class="card">
+            <h3>市场机会</h3>
+            <ul>
+              <li>中国微短剧用户接近 7 亿，规模持续增长</li>
+              <li>海外短剧 App 内购规模已达十亿美元级别</li>
+              <li>平台与资本加速押注“短剧 + AI + 互动”</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>核心差异</h3>
+            <ul>
+              <li>B端：流程标准化 + 爆点预测 + 合规 + 成本视图</li>
+              <li>C端：分支剧情 + 角色陪伴 + 情绪按钮</li>
+              <li>中台：桥段标签 × 行为信号，持续提升命中率</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>商业模式</h3>
+            <ul>
+              <li>SaaS：按席位/项目收费（工作室/品牌方）</li>
+              <li>分发与发行：优化投流与转化，进行分成</li>
+              <li>C端：订阅 + 剧情解锁 + 角色互动付费</li>
+            </ul>
+          </article>
+        </div>
+
+        <h3>90 天 MVP 目标</h3>
+        <ol class="roadmap">
+          <li>完成 Web 创作台：立项、角色、目录、分集、自检、合规</li>
+          <li>上线互动剧场原语：分支选择、角色聊天、情绪反馈</li>
+          <li>上线桥段级数据看板：开场留存、卡点转化、标签表现</li>
+        </ol>
+      </section>
+
+      <section id="studio" class="panel">
+        <h2>B端创作台（内容操作系统）</h2>
+        <div class="grid two">
+          <article class="card">
+            <h3>1) 项目立项</h3>
+            <label>题材
+              <select id="genre">
+                <option>都市复仇</option>
+                <option>豪门甜虐</option>
+                <option>悬疑反转</option>
+                <option>逆袭成长</option>
+              </select>
+            </label>
+            <label>受众
+              <select id="audience">
+                <option>女频</option>
+                <option>男频</option>
+                <option>全龄</option>
+              </select>
+            </label>
+            <label>总集数
+              <input id="episodes" type="number" min="20" max="120" value="60" />
+            </label>
+          </article>
+
+          <article class="card">
+            <h3>2) 爆点预测器</h3>
+            <label>压迫强度 <input id="pain" type="range" min="1" max="10" value="7" /></label>
+            <label>反转力度 <input id="twist" type="range" min="1" max="10" value="8" /></label>
+            <label>情绪密度 <input id="emotion" type="range" min="1" max="10" value="7" /></label>
+            <label>付费卡点明确性 <input id="paywall" type="range" min="1" max="10" value="6" /></label>
+            <div class="score-box">
+              <span>预测爆点指数</span>
+              <strong id="hook-score">0</strong>
+            </div>
+            <small id="hook-advice" class="muted"></small>
+          </article>
+        </div>
+
+        <article class="card full">
+          <h3>3) A/B 结尾实验（桥段级）</h3>
+          <div class="grid two">
+            <div>
+              <h4>A 版本：当场打脸</h4>
+              <p>高情绪释放，适合追求即时爽感人群。</p>
+              <button id="vote-a" class="btn">模拟投放 A</button>
+            </div>
+            <div>
+              <h4>B 版本：隐忍布局</h4>
+              <p>悬念更强，适合提升追更和评论争议度。</p>
+              <button id="vote-b" class="btn">模拟投放 B</button>
+            </div>
+          </div>
+          <div class="ab-result" id="ab-result">尚未投放实验数据</div>
+        </article>
+      </section>
+
+      <section id="consumer" class="panel">
+        <h2>C端互动剧场（陪看式消费）</h2>
+        <article class="card full">
+          <h3>第 12 集结尾互动</h3>
+          <p class="plot">
+            女主在董事会被当众羞辱，手里握有可以一击反杀的证据。下一步由你决定：
+          </p>
+          <div class="choices">
+            <button class="btn choice" data-choice="counter">立刻反击</button>
+            <button class="btn choice" data-choice="bait">继续隐忍设局</button>
+            <button class="btn choice" data-choice="leave">离场保全，等待时机</button>
+          </div>
+          <p id="choice-result" class="muted">请选择剧情分支。</p>
+
+          <h4>情绪反馈</h4>
+          <div class="moods">
+            <button class="mood" data-mood="解气">解气</button>
+            <button class="mood" data-mood="上头">上头</button>
+            <button class="mood" data-mood="虐到了">虐到了</button>
+            <button class="mood" data-mood="该打脸了">该打脸了</button>
+          </div>
+          <p id="mood-result" class="muted">请选择你的情绪标签。</p>
+        </article>
+      </section>
+
+      <section id="dashboard" class="panel">
+        <h2>桥段级数据驾驶舱（数据飞轮）</h2>
+        <div class="grid three">
+          <article class="card metric">
+            <span>首集 30 秒留存</span>
+            <strong id="retention">78%</strong>
+          </article>
+          <article class="card metric">
+            <span>付费卡点转化</span>
+            <strong id="conversion">12.4%</strong>
+          </article>
+          <article class="card metric">
+            <span>互动渗透率</span>
+            <strong id="interaction">34%</strong>
+          </article>
+        </div>
+
+        <article class="card full">
+          <h3>桥段标签表现（实时）</h3>
+          <div id="tag-bars" class="bars"></div>
+          <small class="muted">说明：数值代表该标签在完播率、评论热度、转化率上的综合得分。</small>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>HookDrama Studio MVP · 基于 short-drama 方法论的产品化原型</p>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
